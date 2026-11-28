@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Eye, EyeOff, Signal, AlertCircle, Loader2, HelpCircle } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import { IS_MOCK_MODE } from '../api/client';
+import { RestablecerPasswordModal } from '../components/ui/ResetPasswordModal';
 
 export default function Login() {
   const { login } = useAuth();
@@ -11,30 +12,49 @@ export default function Login() {
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isResetOpen, setIsResetOpen] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.codigo.trim()) { setError('El código es requerido'); return; }
-    if (!form.password) { setError('La contraseña es requerida'); return; }
-    setError('');
-    setLoading(true);
-    try {
-      await login(form.codigo.trim(), form.password);
-      const storedUser = localStorage.getItem('edumovil_user');
-      const parsedUser = storedUser ? JSON.parse(storedUser) : null;
-      const destino =
-        parsedUser?.rol === 'ADMIN' || parsedUser?.rol === 'SUPERADMIN'
-          ? '/admin'
-          : '/encuestador';
-      navigate(destino, { replace: true });
-    }
-    catch (err: unknown) {
-      const apiErr = err as { message?: string };
-      setError(apiErr?.message ?? 'Error al iniciar sesión. Intente nuevamente.');
-    } finally {
-      setLoading(false);
-    }
-  };
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!form.codigo.trim()) {
+    setError('El código es requerido');
+    return;
+  }
+  if (!form.password) {
+    setError('La contraseña es requerida');
+    return;
+  }
+
+  setError('');
+  setLoading(true);
+  try {
+    await login(form.codigo.trim(), form.password);
+
+    const storedUser = localStorage.getItem('edumovil_user');
+    const parsedUser = storedUser ? JSON.parse(storedUser) : null;
+
+    const rolNormalizado = String(parsedUser?.rol ?? '')
+      .toUpperCase()
+      .replace(/[\s-]+/g, '_')
+      .trim();
+
+    const esAdmin = [
+      'ADMIN',
+      'SUPER_ADMIN',
+      'SUPERADMIN',
+      'ADMIN_SISTEMA',
+      'ADMINISTRADOR',
+    ].includes(rolNormalizado);
+
+    const destino = esAdmin ? '/admin' : '/encuestador';
+    navigate(destino, { replace: true });
+  } catch (err: unknown) {
+    const apiErr = err as { message?: string };
+    setError(apiErr?.message ?? 'Error al iniciar sesión. Intente nuevamente.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="min-h-screen flex" style={{ background: 'var(--color-navy)' }}>
@@ -187,9 +207,14 @@ export default function Login() {
                 />
                 <span className="text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>Recordar sesión</span>
               </label>
-              <button type="button" className="text-sm font-medium" style={{ color: 'var(--color-cyan)' }}>
-                ¿Olvidaste tu contraseña?
-              </button>
+              <button
+  type="button"
+  onClick={() => setIsResetOpen(true)}
+  className="text-sm font-medium"
+  style={{ color: 'var(--color-cyan)' }}
+>
+  ¿Olvidaste tu contraseña?
+</button>
             </div>
 
             {error && (

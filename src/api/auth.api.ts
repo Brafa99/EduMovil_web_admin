@@ -123,6 +123,36 @@ export async function login(payload: LoginPayload): Promise<AuthResponse> {
   };
 }
 
+
+export interface RestablecerPasswordPayload {
+  identificador: string;
+  nuevaPassword: string;
+}
+
+export async function restablecerPassword(
+  payload: RestablecerPasswordPayload,
+): Promise<{ ok?: boolean; message?: string }> {
+  const identificador = payload.identificador.trim();
+  const nuevaPassword = payload.nuevaPassword.trim();
+
+  if (!identificador || !nuevaPassword) {
+    throw {
+      message: 'Completa el identificador y la nueva contraseña',
+    };
+  }
+
+  return apiRequest<{ ok?: boolean; message?: string }>(
+    '/auth/restablecer-password',
+    {
+      method: 'POST',
+      body: JSON.stringify({
+        identificador,
+        nuevaPassword,
+      }),
+    },
+  );
+}
+
 export async function getMe(): Promise<AuthUser> {
   if (IS_AUTH_MOCK_MODE) {
     const stored = localStorage.getItem('edumovil_user');
