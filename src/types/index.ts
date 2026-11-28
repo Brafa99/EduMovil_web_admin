@@ -1,4 +1,4 @@
-export type UserRole = 'SUPERADMIN' | 'ADMIN' | 'ENCUESTADOR';
+export type UserRole = 'SUPER_ADMIN' |'SUPERADMIN' |'ADMIN' | 'ENCUESTADOR';
 
 export type ActiveStatus = 'activo' | 'inactivo';
 

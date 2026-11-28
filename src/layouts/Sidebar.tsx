@@ -48,14 +48,15 @@ const ENCUESTADOR_NAV = [
   { label: 'Estudiantes', icon: GraduationCap, to: '/encuestador/estudiantes' },
   { label: 'Cursos y Paralelos', icon: BookOpen, to: '/encuestador/cursos' },
   { label: 'Importación Masiva', icon: Upload, to: '/encuestador/importacion' },
-  { label: 'Pagos y Suscripciones', icon: Wallet, to: '/admin/pagos' },
+  { label: 'Pagos y Suscripciones', icon: Wallet, to: '/encuestador/pagos' },
   { label: 'Mi Perfil', icon: User, to: '/encuestador/perfil' },
 ];
 
 export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse }: SidebarProps) {
   const { user } = useAuth();
-  const isSuperAdmin = user?.rol === 'SUPERADMIN';
-  const isAdmin = user?.rol === 'ADMIN' || isSuperAdmin;
+  const rolNormalizado = (user?.rol || '').toUpperCase().replace(/[\s-]+/g, '_').trim();
+  const isSuperAdmin = rolNormalizado === 'SUPER_ADMIN' || rolNormalizado === 'SUPERADMIN';
+  const isAdmin = rolNormalizado === 'ADMIN' || isSuperAdmin;
   const navItems = isAdmin ? ADMIN_NAV : ENCUESTADOR_NAV;
 
   return (

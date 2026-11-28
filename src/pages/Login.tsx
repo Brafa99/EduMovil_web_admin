@@ -77,9 +77,11 @@ const handleSubmit = async (e: React.FormEvent) => {
 
         <div className="relative z-10">
           <div className="flex items-center gap-3 mb-12">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'var(--color-blue)' }}>
-              <Signal size={20} color="white" strokeWidth={2.5} />
-            </div>
+            <img
+        src="/favicon.png"
+        alt="Edu·Movil"
+        className="w-10 h-10 rounded-lg object-contain shrink-0"
+      />
             <div>
               <span className="text-white font-bold text-xl tracking-tight">Edu·Movil</span>
               <div className="text-xs font-medium" style={{ color: 'var(--color-cyan)' }}>Plataforma Educativa</div>
@@ -111,7 +113,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         </div>
 
         <div className="relative z-10 text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>
-          © 2024 EduMovil. Plataforma de gestión educativa.
+          © 2026 EduMovil. Plataforma de gestión educativa.
         </div>
       </div>
 

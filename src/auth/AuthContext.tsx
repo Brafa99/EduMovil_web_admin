@@ -60,10 +60,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const hasRole = (role: UserRole) => {
     if (!user?.rol) return false;
-    if (user.rol === 'SUPERADMIN' && (role === 'SUPERADMIN' || role === 'ADMIN')) {
+    const currentRole = String(user.rol).toUpperCase().replace(/[\s-]+/g, '_').trim();
+    const targetRole = String(role).toUpperCase().replace(/[\s-]+/g, '_').trim();
+
+    if (
+      (currentRole === 'SUPER_ADMIN' || currentRole === 'SUPERADMIN') &&
+      (targetRole === 'SUPER_ADMIN' || targetRole === 'SUPERADMIN' || targetRole === 'ADMIN')
+    ) {
       return true;
     }
-    return user.rol === role;
+    return currentRole === targetRole;
   };
 
   return (

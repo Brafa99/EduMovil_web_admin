@@ -1,5 +1,5 @@
 import type { AuthResponse, AuthUser } from '../types';
-import { apiRequest } from './client';
+
 
 export interface LoginPayload {
   codigo: string;
@@ -18,7 +18,7 @@ const DEV_USERS: AuthUser[] = [
     nombres: 'Desarrollador',
     apellidos: '01',
     email: 'dev01@edumovil.bo',
-    rol: 'SUPERADMIN',
+    rol: 'SUPER_ADMIN',
     activo: true,
     unidadEducativaId: null,
   },
@@ -28,7 +28,7 @@ const DEV_USERS: AuthUser[] = [
     nombres: 'Desarrollador',
     apellidos: '02',
     email: 'dev02@edumovil.bo',
-    rol: 'SUPERADMIN',
+    rol: 'SUPER_ADMIN',
     activo: true,
     unidadEducativaId: null,
   },
@@ -38,7 +38,7 @@ const DEV_USERS: AuthUser[] = [
     nombres: 'Desarrollador',
     apellidos: '03',
     email: 'dev03@edumovil.bo',
-    rol: 'SUPERADMIN',
+    rol: 'SUPER_ADMIN',
     activo: true,
     unidadEducativaId: null,
   },
@@ -48,7 +48,7 @@ const DEV_USERS: AuthUser[] = [
     nombres: 'Desarrollador',
     apellidos: '04',
     email: 'dev04@edumovil.bo',
-    rol: 'SUPERADMIN',
+    rol: 'SUPER_ADMIN',
     activo: true,
     unidadEducativaId: null,
   },
@@ -58,7 +58,7 @@ const DEV_USERS: AuthUser[] = [
     nombres: 'Desarrollador',
     apellidos: '05',
     email: 'dev05@edumovil.bo',
-    rol: 'SUPERADMIN',
+    rol: 'SUPER_ADMIN',
     activo: true,
     unidadEducativaId: null,
   },

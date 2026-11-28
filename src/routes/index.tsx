@@ -43,22 +43,34 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
 }
 
 function isAdminRole(rol?: string) {
-  const upper = (rol || '').toUpperCase();
-  return upper === 'ADMIN' || upper === 'SUPERADMIN';
+  const normalized = (rol || '')
+    .toUpperCase()
+    .replace(/[\s-]+/g, '_')
+    .trim();
+  return [
+    'ADMIN',
+    'SUPER_ADMIN',
+    'SUPERADMIN',
+    'ADMIN_SISTEMA',
+    'ADMINISTRADOR',
+  ].includes(normalized);
 }
 
 function RequireRole({
   role,
   children,
 }: {
-  role: 'ADMIN' | 'SUPERADMIN' | 'ENCUESTADOR';
+  role: 'ADMIN' | 'SUPER_ADMIN' | 'SUPERADMIN' | 'ENCUESTADOR';
   children: React.ReactNode;
 }) {
   const { user } = useAuth();
-  const userRol = (user?.rol || '').toUpperCase();
+  const userRol = (user?.rol || '')
+    .toUpperCase()
+    .replace(/[\s-]+/g, '_')
+    .trim();
 
   const tieneAcceso =
-    role === 'ADMIN' || role === 'SUPERADMIN'
+    role === 'ADMIN' || role === 'SUPER_ADMIN' || role === 'SUPERADMIN'
       ? isAdminRole(userRol)
       : userRol === role;
 
