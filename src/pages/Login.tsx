@@ -97,16 +97,18 @@ export default function Login() {
 
       {/* Right login panel */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
-        {/* Mobile logo */}
-        <div className="flex items-center gap-3 mb-10 lg:hidden">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'var(--color-blue)' }}>
-            <Signal size={20} color="white" strokeWidth={2.5} />
-          </div>
-          <div>
-            <span className="text-white font-bold text-xl tracking-tight">Edu·Movil</span>
-            <div className="text-xs font-medium" style={{ color: 'var(--color-cyan)' }}>Plataforma Educativa</div>
-          </div>
-        </div>
+       {/* Mobile logo */}
+<div className="flex items-center gap-3 mb-10 lg:hidden">
+  <img
+    src="/favicon.png"
+    alt="Edu·Movil"
+    className="w-12 h-12 rounded-xl object-contain shrink-0"
+  />
+  <div>
+    <span className="text-white font-bold text-xl tracking-tight">Edu·Movil</span>
+    <div className="text-xs font-medium" style={{ color: 'var(--color-cyan)' }}>Plataforma Educativa</div>
+  </div>
+</div>
 
         <div className="w-full max-w-md">
           <div className="mb-8">

@@ -68,36 +68,43 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
       `}
       style={{ background: 'var(--color-navy)', borderRight: '1px solid var(--color-border-dark)' }}
     >
-      {/* Logo */}
-      <div className="flex items-center justify-between px-4 py-4 shrink-0" style={{ borderBottom: '1px solid var(--color-border-dark)' }}>
-        {!isCollapsed && (
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: 'var(--color-blue)' }}>
-              <Signal size={16} color="white" strokeWidth={2.5} />
-            </div>
-            <div>
-              <div className="text-white font-bold text-base leading-tight tracking-tight">Edu·Movil</div>
-              <div className="text-xs leading-tight" style={{ color: 'var(--color-cyan)' }}>Plataforma Educativa</div>
-            </div>
-          </div>
-        )}
-        {isCollapsed && (
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center mx-auto" style={{ background: 'var(--color-blue)' }}>
-            <Signal size={16} color="white" strokeWidth={2.5} />
-          </div>
-        )}
-        <div className="flex gap-1 ml-auto">
-          <button
-            onClick={onToggleCollapse}
-            className="hidden lg:flex items-center justify-center w-7 h-7 rounded-lg hover:bg-white/10 transition-colors text-white/50 hover:text-white"
-          >
-            {isCollapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
-          </button>
-          <button onClick={onClose} className="lg:hidden flex items-center justify-center w-7 h-7 rounded-lg hover:bg-white/10 text-white/50 hover:text-white">
-            <X size={15} />
-          </button>
-        </div>
+     {/* Logo */}
+<div
+  className="flex items-center justify-between px-4 py-4 shrink-0"
+  style={{ borderBottom: '1px solid var(--color-border-dark)' }}
+>
+  {!isCollapsed && (
+    <div className="flex items-center gap-3">
+      <img
+        src="/favicon.png"
+        alt="Edu·Movil"
+        className="w-10 h-10 rounded-lg object-contain shrink-0"
+      />
+      <div>
+        <div className="text-white font-bold text-base leading-tight tracking-tight">Edu·Movil</div>
+        <div className="text-xs leading-tight" style={{ color: 'var(--color-cyan)' }}>Plataforma Educativa Administrativa</div>
       </div>
+    </div>
+  )}
+  {isCollapsed && (
+    <img
+      src="/favicon.png"
+      alt="Edu·Movil"
+      className="w-10 h-10 rounded-lg object-contain mx-auto shrink-0"
+    />
+  )}
+  <div className="flex gap-1 ml-auto">
+    <button
+      onClick={onToggleCollapse}
+      className="hidden lg:flex items-center justify-center w-7 h-7 rounded-lg hover:bg-white/10 transition-colors text-white/50 hover:text-white"
+    >
+      {isCollapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
+    </button>
+    <button onClick={onClose} className="lg:hidden flex items-center justify-center w-7 h-7 rounded-lg hover:bg-white/10 text-white/50 hover:text-white">
+      <X size={15} />
+    </button>
+  </div>
+</div>
 
       {/* Role badge */}
 
