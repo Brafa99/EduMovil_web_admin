@@ -75,12 +75,12 @@ const handleSubmit = async (e: React.FormEvent) => {
         <div className="absolute top-1/4 -left-20 w-80 h-80 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, var(--color-blue), transparent)' }} />
         <div className="absolute bottom-1/4 right-0 w-64 h-64 rounded-full opacity-8" style={{ background: 'radial-gradient(circle, var(--color-cyan), transparent)' }} />
 
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-12">
+        <div className="relative z-12">
+          <div className="flex items-center gap-3 mb-15">
             <img
         src="/favicon.png"
         alt="Edu·Movil"
-        className="w-10 h-10 rounded-lg object-contain shrink-0"
+        className="w-22 h-22 rounded-lg object-contain shrink-0"
       />
             <div>
               <span className="text-white font-bold text-xl tracking-tight">Edu·Movil</span>
@@ -112,8 +112,8 @@ const handleSubmit = async (e: React.FormEvent) => {
           </div>
         </div>
 
-        <div className="relative z-10 text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>
-          © 2026 EduMovil. Plataforma de gestión educativa.
+        <div className="relative z-12 text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>
+          © 2026 EduMovil. Plataforma de gestión educativa. BrafaCorp. 
         </div>
       </div>
 
@@ -249,6 +249,11 @@ const handleSubmit = async (e: React.FormEvent) => {
           </p>
         </div>
       </div>
+      <RestablecerPasswordModal
+        isOpen={isResetOpen}
+        onClose={() => setIsResetOpen(false)}
+        defaultIdentificador={form.codigo}
+      />
     </div>
   );
 }

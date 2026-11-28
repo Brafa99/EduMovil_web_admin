@@ -79,7 +79,7 @@ export default function Sidebar({ isOpen, isCollapsed, onClose, onToggleCollapse
       <img
         src="/favicon.png"
         alt="Edu·Movil"
-        className="w-10 h-10 rounded-lg object-contain shrink-0"
+        className="w-22 h-22 rounded-lg object-contain shrink-0"
       />
       <div>
         <div className="text-white font-bold text-base leading-tight tracking-tight">Edu·Movil</div>
