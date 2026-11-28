@@ -2,7 +2,6 @@ node_modules/
 dist/
 build/
 .cache/
-.env*
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
@@ -19,3 +18,4 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+config.bat

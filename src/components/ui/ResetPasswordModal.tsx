@@ -1,5 +1,13 @@
-import React, { useState } from 'react';
-import { KeyRound, X, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  KeyRound,
+  X,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
 import { restablecerPassword } from '../../api/auth.api';
 
 interface RestablecerPasswordModalProps {
@@ -16,9 +24,19 @@ export const RestablecerPasswordModal: React.FC<RestablecerPasswordModalProps> =
   const [identificador, setIdentificador] = useState(defaultIdentificador);
   const [nuevaPassword, setNuevaPassword] = useState('');
   const [confirmarPassword, setConfirmarPassword] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
 
   if (!isOpen) return null;
 
@@ -46,9 +64,19 @@ export const RestablecerPasswordModal: React.FC<RestablecerPasswordModalProps> =
         identificador: identificador.trim(),
         nuevaPassword,
       });
-      setSuccessMsg(res?.message || 'Contraseña restablecida correctamente. Ya puedes iniciar sesión.');
+      setSuccessMsg(
+        res?.message || 'Contraseña restablecida correctamente. Ya puedes iniciar sesión.',
+      );
       setNuevaPassword('');
       setConfirmarPassword('');
+
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
+      closeTimeoutRef.current = setTimeout(() => {
+        setSuccessMsg(null);
+        onClose();
+      }, 1500);
     } catch (err: any) {
       const msg = Array.isArray(err?.message)
         ? err.message.join(', ')
@@ -105,26 +133,46 @@ export const RestablecerPasswordModal: React.FC<RestablecerPasswordModalProps> =
             <label className="block text-xs font-medium text-white/75 mb-1.5">
               Nueva contraseña
             </label>
-            <input
-              type="password"
-              value={nuevaPassword}
-              onChange={(e) => setNuevaPassword(e.target.value)}
-              placeholder="Mínimo 6 caracteres"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-cyan-400"
-            />
+            <div className="relative">
+              <input
+                type={showPass ? 'text' : 'password'}
+                value={nuevaPassword}
+                onChange={(e) => setNuevaPassword(e.target.value)}
+                placeholder="Mínimo 6 caracteres"
+                className="w-full px-3.5 pr-10 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-cyan-400"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPass((s) => !s)}
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+                style={{ color: 'rgba(255,255,255,0.4)' }}
+              >
+                {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
           </div>
 
           <div>
             <label className="block text-xs font-medium text-white/75 mb-1.5">
               Confirmar contraseña
             </label>
-            <input
-              type="password"
-              value={confirmarPassword}
-              onChange={(e) => setConfirmarPassword(e.target.value)}
-              placeholder="Repite la nueva contraseña"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-cyan-400"
-            />
+            <div className="relative">
+              <input
+                type={showPass ? 'text' : 'password'}
+                value={confirmarPassword}
+                onChange={(e) => setConfirmarPassword(e.target.value)}
+                placeholder="Repite la nueva contraseña"
+                className="w-full px-3.5 pr-10 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-cyan-400"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPass((s) => !s)}
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+                style={{ color: 'rgba(255,255,255,0.4)' }}
+              >
+                {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
           </div>
 
           {errorMsg && (
